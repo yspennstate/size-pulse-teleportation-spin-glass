@@ -1,0 +1,571 @@
+\pdfgentounicode=1
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = *}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{array,booktabs,longtable,graphicx}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pulse calibration in size-pulse teleportation across a spin glass transition},
+pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\emergencystretch 2.5em
+\pagestyle{plain}
+\makeatletter
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dfn}[1]{\phantomsection\label{def:#1}}
+
+\title{Pulse calibration in size-pulse teleportation\\ across a spin glass transition}
+\author{Yitzchak Shmalo}
+\thanks{\textit{Email address:} \texttt{yspennstate@gmail.com}}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81P45, 82D30; Secondary 81P40, 82B44, 60K35}
+\keywords{teleportation by size, size winding, Sherrington--Kirkpatrick model, Parisi formula, commuting Hamiltonians}
+\date{24 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+In size-pulse teleportation between two many-qubit systems, the message is recovered with the help of a pulse that multiplies each Pauli string by a phase proportional to its size. We subtract from the Hamiltonian a random Ising energy on $m$ of the qubits, with independent couplings $\pm c/\sqrt m$. In the models considered it changes the thermal state but cancels from the evolved message operators. For $c\le1$, under a bound on the density of the unperturbed thermal state, the message channel is asymptotically the unperturbed channel at the pulse strength multiplied by $e^{-c^2/2}$. For $c>1$ this fails: in a three-body model the mean Bell probability stays above the rescaled prediction, and in a five-body model it has fluctuations from sample to sample that do not vanish. The models are qubit systems with Pauli size, not commuting Sachdev--Ye--Kitaev models, and no gravity dual is involved.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Two copies of a system of $n$ qubits, a left and a right one, are prepared in an entangled thermal state. A message qubit is inserted into the left copy between a backward and a forward time evolution, a simple coupling of the two copies is applied, and after one more evolution the message is read on the right. This is the teleportation protocol inspired by traversable wormholes \cite{GJW}. In the form studied in \cite{Brown,Nezami,Schuster} the coupling acts as a pulse $K_g$ that multiplies each Pauli string $Q$, seen as a vector of the doubled system, by the phase $e^{igw(Q)}$, where $w(Q)$ is the size of the string. Figure~\ref{fig:circuit} shows the steps.
+
+The pulse strength $g$ has to be matched to the way operator sizes are distributed in the thermal state. We ask what happens to a calibrated protocol when the thermal state is disturbed by static disorder. To isolate the effect of the state, we take a disturbance that does not move any evolved message operator. Let $x=(x_1,\dots,x_m)\in\{\pm1\}^m$ be the values of $X$ on $m$ qubits, which we call leaves, and let
+\[
+ H(x)=H_0(x)-J(x),\qquad J(x)=\frac{c_m}{\sqrt m}\sum_{i<j}\eps_{ij}x_ix_j,\qquad c_m\to c,
+\]
+where the signs $\eps_{ij}=\pm1$ are independent and fair and $H_0(x)$ is a Hermitian matrix on the remaining $n-m=o(m)$ core qubits. The energy $J$ is a Sherrington--Kirkpatrick energy. It commutes with $H_0$ and with the Pauli operators on the message qubit, so it cancels from $e^{-itH}P e^{itH}$ and survives only in the state $e^{-H}/\operatorname{Tr}e^{-H}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw (0,2.6) node[left]{reference} -- (11.2,2.6);
+ \draw (0,2.0) node[left]{message} -- (3.4,2.0);
+ \draw (0,1.2) node[left]{left, $n$ qubits} -- (11.2,1.2);
+ \draw (0,0.2) node[left]{right, $n$ qubits} -- (11.2,0.2);
+ \draw (0,2.6) -- (-0.02,2.3) -- (0,2.0);
+ \draw (0,1.2) -- (-0.02,0.7) -- (0,0.2);
+ \node[right] at (0.05,0.7) {$|\Psi\rangle$};
+ \node[draw,fill=white,minimum width=8mm,minimum height=6mm] at (1.9,1.2) {$U^\dagger$};
+ \draw (3.4,2.0) -- (3.4,1.2);
+ \node at (3.4,2.0) {$\times$};
+ \node at (3.4,1.2) {$\times$};
+ \node[draw,fill=white,minimum width=8mm,minimum height=6mm] at (4.9,1.2) {$U$};
+ \node[draw,fill=white,minimum width=12mm,minimum height=16mm] at (6.7,0.7) {$K_g$};
+ \node[draw,fill=white,minimum width=8mm,minimum height=6mm] at (8.5,0.2) {$U^{T}$};
+ \node[draw,fill=white,minimum width=8mm,minimum height=6mm] at (10.0,0.2) {$Y_1$};
+ \draw (11.2,2.6) -- (11.5,1.55) -- (11.2,0.2);
+ \node[right] at (11.5,1.55) {$\Phi^+$?};
+\end{tikzpicture}
+\caption{The protocol of Section~\ref{sec:setup}. The two copies start in the state $\Psi$, the message is swapped into the first qubit of the left copy, the pulse $K_g$ acts on both copies, and the first right qubit is compared with the reference.}
+\label{fig:circuit}
+\end{figure}
+
+The answer changes at $c=1$, the critical coupling of the Sherrington--Kirkpatrick model. Put $q=e^{-c^2/2}$. Theorem~\ref{th:main} says, in words, the following. For $c\le1$ it is enough to retune the pulse: the channel of the disordered system at strength $g$ is asymptotically the channel of the clean system at strength $qg$,
+\[
+ \mathcal C_H(g,t)\approx\mathcal C_{H_0}(qg,t),
+\]
+for every evolution time and every core Hamiltonian whose thermal density on the leaves is not too concentrated. For $c>1$ there are bounded-body examples in which no rule of this kind holds: in one the mean fidelity is strictly better than the rescaled prediction, and in another the fidelity depends on the sample, so that no deterministic number predicts it. Finally, the concentration allowed for $c<1$ cannot be enlarged by more than a constant in the exponent scale $\sqrt m$.
+
+Figure~\ref{fig:calib} shows the statement for $c\le1$ on systems small enough to be computed exactly. For each sample of signs we compare the $4\times4$ Choi matrix of the disordered channel at pulse $g$ with that of the clean channel at pulse $\lambda g$. The best factor $\lambda$ follows $e^{-c^2/2}$ for small $c$ and, at these sizes, moves away from it gradually as $c$ grows. It approaches $e^{-c^2/2}$ as leaves are added: at $c=1$ it is $0.75$, $0.72$ and $0.70$ for $m=8,11,14$, against $e^{-1/2}=0.61$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_calib.pdf}
+\caption{Left: mean trace distance between $\mathcal C_H(g,t)$ and $\mathcal C_{H_0}(\lambda g,t)$ as a function of $\lambda$, for $m=14$ leaves and 60 sign samples; the dots mark $\lambda=e^{-c^2/2}$. Right: the minimizing $\lambda$ for $m=8,11,14$ (300, 150 and 60 samples) and the curve $e^{-c^2/2}$. The core Hamiltonian is described in Section~\ref{sec:finite}.}
+\label{fig:calib}
+\end{figure}
+
+Teleportation through a coupling of two entangled copies was introduced in \cite{GJW}. Brown et al.\ \cite[Sec.~II, Eqs.~(8)--(15)]{Brown} explained it by size winding and its unwinding by a linear pulse, and \cite{Nezami} showed that the same mechanism appears in a wide class of systems. Schuster et al.\ \cite[Eqs.~(39)--(44)]{Schuster} wrote the fidelity through the SWAP expansion and four-point correlators; in their peaked-size regime the single-qubit fidelity is $\frac58-\frac38\cos(\cdot)$, which is also the form of the clean prediction in Theorem~\ref{th:main}. Gao \cite{Gao} analysed the protocol in the commuting Sachdev--Ye--Kitaev (SYK) model, whose Hamiltonian is built from commuting products of Majorana fermions and which has a spin glass phase at low temperature; his analysis stays above the transition temperature. The phase diagram of a related family of commuting SYK models, including its spin glass phase, was studied recently in \cite{GLP}. Joshi and Mishra \cite{JM} compared sample-to-sample fluctuations of the teleportation fidelity for random unitary scramblers.
+
+On the spin glass side, the second moment of the partition function of the Sherrington--Kirkpatrick model below the critical coupling goes back to Aizenman, Lebowitz and Ruelle \cite{ALR}. The limit of the free energy is given by the Parisi formula, proved by Talagrand \cite{Tal}, and its differentiability in the temperature was proved by Talagrand and, by a shorter argument, by Panchenko \cite{Pan}.
+
+What is new here is that Theorem~\ref{th:main} determines, for this class, when a disturbance of the thermal state can be compensated by changing the pulse strength alone. The proof rests on two facts about the normalized amplitude $B=\sqrt{e^{J}/\overline{e^{J}}}$, where the bar denotes the uniform average over leaf words. First, the pulse sees $B$ only through its overlap with $B$ translated by one or two bit flips, and this overlap tends to $e^{-c^2/2}$ per flip when $c\le1$ and stays strictly above it for one flip when $c>1$. Second, the Gibbs averages of $B^2$ against a fixed function of low density are asymptotically uniform below the transition, while above it the two-replica overlap does not vanish.
+
+The statements concern qubit Pauli strings and their size. The theorem gives no statement about Majorana models, about semiclassical wormholes or about the direction of signal transmission. All statements are asymptotic in $m$; Section~\ref{sec:finite} shows numerically that convergence is slow near $c=1$.
+
+\section{Protocol, models and statement}\label{sec:setup}
+
+\dfn{space}We use two copies of $n$ qubits. Let $\tau=2^{-n}\operatorname{Tr}$. A matrix $M$ is identified with the vector $(M\otimes I)|\Phi_n\rangle$ of the two copies, where $\Phi_n$ is the state of $n$ Bell pairs; the left copy is the first factor, and the inner product is $\tau(M^\dagger N)$. With the inverse temperature absorbed into $H$ and time rescaled accordingly, \dfn{Psi}set
+\[
+ \Psi=e^{-H/2}\big/\sqrt{\tau(e^{-H})},\qquad U=e^{-itH}.
+\]
+\dfn{pulse}The protocol starts in $|\Psi\rangle$. It applies $U^\dagger$ to the left copy, swaps the message qubit into the first qubit of the left copy and applies $U$ to the left copy. It then applies the pulse $K_g$, which multiplies each vectorized Pauli string $Q$ by $e^{igw(Q)}$, applies $U^T$ to the right copy, and applies the Pauli operator $Y$ to the first right qubit. The message is half of a Bell pair whose other half is the reference. \dfn{channel}We write $\mathcal C_H(g,t)$ for the resulting state of the reference and the first right qubit, that is, the Choi state of the message channel, and $F_H(g,t)$ for its probability of being found in the original Bell state $\Phi^+$. The size $w(Q)$ may be either the number of non-identity factors of $Q$ or the number of factors equal to $X$ or $Y$; all statements hold for both. In the second case $K_g$ is, up to a phase, a product of the two-copy gates $e^{-igZ_LZ_R/2}$, and it can be realized by measuring $Z$ on the left and acting on the right, since the left copy is discarded afterwards.
+
+\dfn{model}The first $n-m=o(m)$ qubits form the core and contain the input qubit; the other $m$ qubits are the leaves. The leaf operators $X_1,\dots,X_m$ are simultaneously diagonalized, with eigenvalues $x_i=\pm1$, and $\mu$ denotes the uniform measure on leaf words $x$. We let $\tau_0$ be the normalized trace on the core and take
+\begin{equation}\label{eq:H}
+ H(x)=H_0(x)-J(x)I,\qquad J(x)=s\sum_{i<j}\eps_{ij}x_ix_j,\qquad s=\frac{c_m}{\sqrt m},
+\end{equation}
+\dfn{ham}where $c_m\ge0$, $c_m\to c$, the $\eps_{ij}$ are independent fair signs, and $H_0(x)$ is an arbitrary Hermitian core matrix for each $x$, depending on $m$ but not on the signs. The matrices for different $x$ need not commute. \dfn{p}The clean leaf density is
+\[
+ p(x)=\tau_0\big(e^{-H_0(x)}\big)\big/\tau\big(e^{-H_0}\big),\qquad \int p\,d\mu=1 .
+\]
+
+\begin{theorem}\label{th:main}
+Let $q=e^{-c^2/2}$. For either size the following hold.
+\begin{enumerate}
+\item[(1)] Let $0\le c\le1$ and assume
+\begin{equation}\label{eq:density}
+ r_m\log\big(2+\|p\|_\infty\big)\to0,\qquad r_m=m^{-1/9}+(c_m-1)_+^{1/4}.
+\end{equation}
+Then for every deterministic sequence $t=t_m$ and every finite $L$,
+\begin{equation}\label{eq:compare}
+ \sup_{m|g|\le L}\big\|\mathcal C_H(g,t)-\mathcal C_{H_0}(qg,t)\big\|_1\to0
+ \quad\text{in probability.}
+\end{equation}
+If $c<1$, condition \eqref{eq:density} may be replaced by $\log\|p\|_\infty=o(\sqrt m)$.
+\item[(2)] \dfn{testmodel}Let $1<c<\infty$. Take $m=3l+2$, a core of two qubits, the commuting operators $D_X=XX$, $D_Z=ZZ$, $D_Y=D_XD_Z$ on the core, three disjoint groups $G_X,G_Y,G_Z$ of $l$ leaves each among the leaves $3,\dots,m$, and
+\begin{equation}\label{eq:test}
+ H_0(x)=\frac{b(x)}{m^2}\sum_{j=X,Y,Z}D_j\sum_{i\in G_j}x_i,\qquad t=\frac{\pi m^2}{4},\qquad g=\frac{3\theta}{2m}.
+\end{equation}
+In both cases below $\|p-1\|_\infty=O(1/m)$.
+\begin{enumerate}
+\item[(a)] For $b=1$ and $0<\theta\le\pi/2$, where $H$ has body order three,
+\[
+ \liminf_{m}\Big(\E F_H(g,t)-F_{H_0}(qg,t)\Big)>0,\qquad F_{H_0}(qg,t)\to\frac{5-3\cos(\theta q)}{8}.
+\]
+\item[(b)] For $b=(1+x_1x_2)/2$ and $0<\theta<2\pi$, where $H$ has body order five,
+\[
+ \liminf_m\Var F_H(g,t)>0.
+\]
+Consequently no sequence of deterministic numbers approximates $F_H(g,t)$ in probability.
+\end{enumerate}
+\item[(3)] For every $0<c\le1$ and every $\gamma>0$ there are commuting Hamiltonians $H_0$ of body order four with $\log\|p\|_\infty\sim\gamma\sqrt m$ and pulses with bounded $m|g|$ for which $\liminf_m\Var F_H(g,t)>0$.
+\end{enumerate}
+\end{theorem}
+
+Part (3) shows that for $0<c<1$ the condition $\log\|p\|_\infty=o(\sqrt m)$ in part (1) cannot be replaced by $\log\|p\|_\infty=O(\sqrt m)$. At $c=1$ there is a gap between the exponent $1/9$ of \eqref{eq:density} and the examples of part (3). The average over signs is never taken on the channel before the limit: \eqref{eq:compare} is a statement about a typical sample.
+
+The pulse strength matters in \eqref{eq:compare} only when the message operators depend on many leaves. Suppose that $H_0$ depends on a bounded number of leaves, or that $t$ is bounded and $H_0$ is a Lipschitz function of the leaf average. Then for bounded $mg$ the pulse hardly moves the clean vectors, and $\mathcal C_{H_0}(qg,t)-\mathcal C_{H_0}(g,t)\to0$. In the models \eqref{eq:test} the time is of order $m^2$ and the leaf couplings are of order $m^{-2}$, so that the evolution turns whole groups of leaves into parities, and the limit of $\mathcal C_{H_0}(qg,t)$ depends on $q$.
+
+\section{Finite sizes}\label{sec:finite}
+
+This section reports computations on finite systems. They illustrate the theorem and its mechanism and are not used in any proof.
+
+\subsection{How the channel is evaluated}
+Every operator that appears commutes with the leaf operators $X_i$, so it is a function $x\mapsto M(x)$ with values in core matrices. The pulse acts on the leaf dependence through the Walsh transform and on the core matrix through its Pauli expansion, and formula \eqref{eq:bell} below gives the Choi matrix without any approximation. For $m=3$ and random noncommuting $H_0$ this evaluation agrees with a direct simulation of all registers in Figure~\ref{fig:circuit} to within $5\cdot10^{-15}$ in every entry, for both sizes.
+
+For Figures~\ref{fig:calib} and \ref{fig:distance} we use the model \eqref{eq:test} with $b=1$ and one further core term,
+\[
+ H_0(x)=\frac1{m^2}\Big(\sum_{j=X,Y,Z}D_j\sum_{i\in G_j}x_i+K\Big),
+\]
+\dfn{K}where $K$ is a fixed Hermitian matrix of norm one that does not commute with $D_X$ and $D_Z$, with $t=\pi m^2/4$, $g=3\pi/(4m)$ and the number of non-identity factors as size. The density satisfies $\|p-1\|_\infty=O(1/m)$, so part (1) applies for $c\le1$.
+
+\subsection{The flip affinity and the overlap}
+The pulse mechanism is governed by the numbers $a_1=\E\,\ip{B}{L_1B}$, where $L_1$ flips the first leaf, and the obstruction above the transition by the overlap $\E\av{R_m^2}$ of two independent leaf words drawn from the pure spin glass. Figure~\ref{fig:affinity} shows both. Lemma~\ref{lem:aff} says that $a_1\to e^{-c^2/2}$ for $c\le1$ and stays above it for $c>1$. The finite curves separate from $e^{-c^2/2}$ before $c=1$ and approach it slowly as $m$ grows: at $c=1$ and $m=18$ the mean affinity is $0.642$, against $e^{-1/2}=0.607$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_affinity.pdf}
+\caption{Left: the mean affinity $a_1$ for $m=10,14,18$ (4000, 1500 and 400 sign samples, common to all $c$) and the curve $e^{-c^2/2}$. Right: the mean squared overlap $\E\av{R_m^2}$ for the same samples. Its value at $c=0$ is $1/m$.}
+\label{fig:affinity}
+\end{figure}
+
+\subsection{Convergence of the channel}
+Figure~\ref{fig:distance} follows the trace distance in \eqref{eq:compare} as $m$ grows. Without rescaling, the distance grows with $m$ for every $c$ shown. With the factor $e^{-c^2/2}$ it decreases with $m$ for every $c$ shown, more slowly for larger $c$. For $c\le1$ the decrease to zero is part (1) of Theorem~\ref{th:main}. Part (2) does not cover the core term $K$, and these sizes do not locate the threshold.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_distance.pdf}
+\caption{Mean of $\|\mathcal C_H(g,t)-\mathcal C_{H_0}(\lambda g,t)\|_1$ against the number of leaves, on logarithmic axes: with $\lambda=e^{-c^2/2}$ (left) and with $\lambda=1$ (right). Sample counts are 800, 600, 400, 150, 40 at $m=5,8,11,14,17$; bars are two standard errors.}
+\label{fig:distance}
+\end{figure}
+
+\subsection{The test models}
+In the models \eqref{eq:test} the core operators commute and the fidelity has a short expression at large $m$, given in \eqref{eq:read}. Figure~\ref{fig:theta} shows $F_H$ for individual samples of the five-body model as the pulse angle $\theta$ varies. At $c=0.6$ and $m=14$ the samples still have their maximum near $\theta=\pi$, while the rescaled clean curve has its maximum near $1.1\pi$, not far from $\pi/q\approx1.2\pi$. The Walsh coefficient of $B$ at the empty set has to become small before the spectral measure of $T$ in $B$ concentrates near $q$, and at this size its square is still about $\frac12$, close to $e^{-c^2m/8}$. Figure~\ref{fig:test} shows the mean excess of part (2)(a) and the standard deviation of part (2)(b). Figure~\ref{fig:lead} compares \eqref{eq:read} with the exact value and shows, above the transition, the correlation between $F_H$ and the spin product $C_{12}=\av{x_1x_2}$ on which the proof of part (2)(b) rests.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_theta.pdf}
+\caption{Exact Bell probability of the five-body model with $m=14$, for 24 sign samples (thin lines) at $c=0.6$ (left) and $c=1.8$ (right), against the pulse angle $\theta=2mg/3$. The thick line is the clean probability at the rescaled pulse $qg$.}
+\label{fig:theta}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_test.pdf}
+\caption{The models \eqref{eq:test} at $\theta=\pi/2$. Left: mean of $F_H(g,t)-F_{H_0}(qg,t)$ for $b=1$. Right: standard deviation of $F_H(g,t)$ for $b=(1+x_1x_2)/2$. Sample counts are 2000, 2000, 1200, 500, 120 at $m=5,8,11,14,17$; bars are two standard errors.}
+\label{fig:test}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_lead.pdf}
+\caption{Left: root mean square difference between the exact $F_H$ and the right side of \eqref{eq:read} without its error term, for the five-body model. Right: exact $F_H$ against $C_{12}=\av{x_1x_2}$ for 500 samples at $m=14$ and $c=1.8$.}
+\label{fig:lead}
+\end{figure}
+
+These sizes are far from the asymptotic regime. In Figure~\ref{fig:test} the standard deviation at $c=0.6$, which tends to zero by part (1), is still as large as the one at $c=1.8$, and the mean excess at $c=1.8$, which has a positive lower limit by part (2), is still falling at $m=17$. The separation of the two regimes rests on Theorem~\ref{th:main}.
+
+\section{Spin glass estimates}\label{sec:sg}
+
+\dfn{B}Write $B=e^{J/2}/\sqrt{\mu(e^J)}$, so that $\mu(B^2)=1$, and let $\nu=B^2\mu$ be the Gibbs measure of the Sherrington--Kirkpatrick energy. We write $\av{\cdot}$ for the expectation under $\nu$, or under independent replicas of $\nu$, at fixed signs, and $\E$ for the average over signs and over auxiliary Gaussian variables. \dfn{R}For two configurations of $N$ spins put $R_N(x,y)=N^{-1}\sum_{i\le N}x_iy_i$. When sites are removed we keep the coupling $s$ fixed.
+
+\subsection{Small overlap up to the critical point}\label{sec:tail}
+
+\begin{lemma}\label{lem:tail}
+Let $c\le1$. There are constants $K,\delta>0$ such that for all large $m$ and all $N$ with $m-\lfloor m^{1/9}\rfloor\le N\le m$, the Gibbs measure on $N$ spins with coupling $s$ satisfies
+\begin{equation}\label{eq:tail}
+ \E\av{1_{\{|R_N|>Kr_m\}}}\le e^{-\delta m^{1/9}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $r=r_m$, let $\mu_N$ be uniform on $\{\pm1\}^N$ and normalize $Z_N=\mu_N(e^J)/(\cosh s)^{\binom N2}$, so that $\E Z_N=1$. For two configurations put $u_i=x_iy_i$ and $S=\sum_iu_i$. \dfn{h}With $h=\operatorname{arctanh}(\tanh^2s)=\frac12\log\cosh(2s)\le s^2$, the average over signs of the product of two normalized weights is
+\begin{equation}\label{eq:double}
+ \prod_{i<j}\big(1+\tanh^2(s)\,u_iu_j\big)=\prod_{i<j}\frac{e^{hu_iu_j}}{\cosh h}\le e^{hS^2/2}.
+\end{equation}
+Under $\mu_N\otimes\mu_N$ the probability that $S=Nv$ is at most $\exp[-N(v^2/2+v^4/12)]$, by the usual exponential Markov bound.
+
+Suppose first that $c_m$ is replaced by $\min(c_m,1)$, so that $h\le1/m$. Summing over the at most $N+1$ values of $v$ gives $\E Z_N^2\le N+1$, hence $\Pr(Z_N\ge\frac12)\ge 1/(4(N+1))$ by the Paley--Zygmund inequality. At the capped and at the true coupling, $\log Z_N$ has sub-Gaussian tails about its mean: exposing the signs one at a time, each martingale increment takes two opposite values of size at most $s$, and $\cosh(as)\le e^{a^2s^2/2}$ gives $\Pr(\pm(\log Z_N-\E\log Z_N)>\lambda)\le e^{-\lambda^2/(Cm)}$. Combining the two facts, the expectation of $\log Z_N$ at the capped coupling is at least $-C\sqrt{m\log m}$. The expected logarithm of the numerator $\mu_N(e^J)$ is even and convex in the coupling, hence nondecreasing for nonnegative couplings, and the logarithm of the denominator grows by at most $Cm(c_m-1)_+$ when the cap is removed. So at the true coupling $\E\log Z_N\ge-C\sqrt{m\log m}-Cm(c_m-1)_+$. Since $mr^4\ge m(c_m-1)_+$ and $mr^4\ge m^{5/9}$, the concentration bound gives that, outside an event of probability $e^{-\Omega(mr^8)}$ we have $\log Z_N\ge-C_1mr^4$.
+
+On that event $Z_N^{-2}\le e^{2C_1mr^4}$, and the average of the restricted numerator of the two-replica weight is bounded by \eqref{eq:double}. Its contribution is at most
+\[
+ (N+1)\exp\Big[2C_1mr^4+N\sup_{|v|>Kr}\big\{Cr^4v^2-v^4/12\big\}\Big],
+\]
+since $h\le c_m^2/m$ and $c_m^2\le1+3r^4$. For $K$ large the exponent is at most $-mr^4$. As $mr^8\ge m^{1/9}$, this proves \eqref{eq:tail}.
+\end{proof}
+
+\subsection{Testing a random density}\label{sec:tests}
+
+\begin{lemma}\label{lem:test}
+Let $c\le1$ and let $f=f_m$ be deterministic functions on leaf words with $\mu|f|=O(1)$ and $r_m\log(2+\|f\|_\infty)=o(1)$. Then
+\begin{equation}\label{eq:testlaw}
+ \av f-\mu f\to0\quad\text{in }L^2(\E).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\dfn{chi}Write $\chi_A(x)=\prod_{i\in A}x_i$ and $\widehat f(A)=\mu(f\chi_A)$. The change of variables $\eps_{ij}\mapsto z_iz_j\eps_{ij}$ preserves the law of the signs and translates $\nu$ by the sign word $z$. Hence $\E\av{\chi_A}\av{\chi_{A'}}=0$ for $A\ne A'$, and
+\[
+ \E\big(\av f-\mu f\big)^2=\sum_{A\ne\emptyset}\widehat f(A)^2\,\E\av{\chi_A}^2 .
+\]
+We bound $\E\av{\chi_A}^2$ by removing $k=\min(|A|,k_*)$ sites $I\subseteq A$, where $k_*=\lfloor\eta m^{1/9}\rfloor$ and $\eta\in(0,1)$ is a small constant chosen below.
+
+Take as reference measure the Gibbs measure on the other $m-k$ spins times the uniform measure on the spins in $I$, and let $J^{\partial}$ be the sum of the terms of $J$ that involve a site of $I$. Then $\av{\chi_A}$ is the reference expectation of $\chi_Ae^{J^\partial}$ divided by that of $e^{J^\partial}$, and the latter is at least one by Jensen's inequality over the spins in $I$. Square the numerator, write it with two replicas and average over the signs that occur in $J^\partial$. For fixed spins outside $I$ the factor $\chi_{A\setminus I}(x)\chi_{A\setminus I}(y)$ has modulus one, and as in \eqref{eq:double} each removed edge contributes $(\cosh s)^2e^{hu_iu_j}/\cosh h$. With $S$ now the sum of $u_i$ over the $m-k$ remaining sites, the average over the $k$ uniform products $u_i$, $i\in I$, is bounded in absolute value by
+\begin{equation}\label{eq:sinh}
+ e^{Ck}\,\E_W\big|\sinh(hS+\sqrt hW)\big|^k,\qquad W\sim N(0,1).
+\end{equation}
+Indeed the edges inside $I$ give $\exp\big(h((\sum_Iu_i)^2-k)/2\big)$; write the square as a Gaussian average and sum each $u_ie^{(hS+\sqrt hW)u_i}$ over $u_i=\pm1$. The factor $e^{Ck}$ collects the edge constants.
+
+Use $|\sinh a|\le|a|e^{|a|}$ and the Cauchy--Schwarz inequality, with $\E W^{2k}=(2k-1)!!\le(2k)^k$, $\E e^{2k\sqrt h|W|}\le2e^{2k^2h}$ and $hS=O(1)$. Then \eqref{eq:sinh} is at most $[C(|R_{m-k}|+\sqrt{k/m})]^k$. When the overlap $R_{m-k}$ is larger than $Kr_m$ we bound the signed average by $e^{Ck}$ instead; by Lemma~\ref{lem:tail} this costs at most $e^{Ck-\delta m^{1/9}}$. Choosing $\eta$ with $C\eta<\delta/2$ gives
+\begin{equation}\label{eq:levels}
+ \E\av{\chi_A}^2\le(C_2r_m)^{\min(|A|,k_*)}+e^{-\delta m^{1/9}/2}.
+\end{equation}
+
+Sum \eqref{eq:levels} against $\widehat f(A)^2$. By Parseval, $\sum_A\widehat f(A)^2=\mu f^2\le\|f\|_\infty\,\mu|f|=e^{o(m^{1/9})}$, so both the exponential term and the levels $|A|\ge k_*$ contribute $o(1)$. For the other levels put $f_0=f-\mu f$ and choose $v_m\to0$ with $v_m/r_m\to\infty$ so slowly that $v_m\log(2+\|f_0\|_\infty)\to0$. By hypercontractivity on the cube \cite[Theorem~V.2]{GS} at parameter $\sqrt{v_m}$, the contribution of these levels is at most
+\[
+ \frac{C_2r_m}{v_m}\sum_Av_m^{|A|}\widehat f_0(A)^2\le\frac{C_2r_m}{v_m}\|f_0\|^2_{1+v_m}=o(1),
+\]
+since $\mu|f_0|^{1+v_m}\le\mu|f_0|\max(1,\|f_0\|_\infty)^{v_m}$.
+\end{proof}
+
+\subsection{A weaker density condition below the transition}\label{sec:stronger}
+
+\begin{lemma}\label{lem:strong}
+Let $c<1$, $\mu|f|=O(1)$ and $\log(2+\|f\|_\infty)=o(\sqrt m)$. Then $\av f-\mu f\to0$ in probability.
+\end{lemma}
+
+\begin{proof}
+\dfn{Lambda}Put $\Lambda=e^J/(\cosh s)^{\binom m2}$, $Z=\mu\Lambda$ and $f_0=f-\mu f$, so that $\av f-\mu f=\mu(\Lambda f_0)/Z$. By \eqref{eq:double},
+\[
+ \E\,\mu(\Lambda f_0)^2=c_m'\,\E_W\Big[\cosh(\sqrt hW)^m\sum_{A}\widehat f_0(A)^2\tanh(\sqrt hW)^{|A|}\Big],
+ \qquad c_m'=\frac{e^{-mh/2}}{(\cosh h)^{\binom m2}},
+\]
+because $e^{hS^2/2}=\E_We^{\sqrt hWS}$, and at fixed $W$ the measure proportional to $e^{\sqrt hWS}$ makes the pairs $(x_i,y_i)$ independent, with unbiased marginals and correlation $\rho=\tanh(\sqrt hW)$. For fixed $W$ we have $\rho=O(m^{-1/2})$, and the hypercontractive estimate of the previous proof, with $C_2r_m$ replaced by $|\rho|$ and $v_m\sqrt m\to\infty$ slowly, shows that the sum tends to zero. It is dominated by $\|f_0\|^2_{1+|\rho|}\le Ce^{o(1)|W|}$, while $\cosh(\sqrt hW)^m\le e^{mhW^2/2}$ with $mh\to c^2<1$. Hence $\mu(\Lambda f_0)\to0$ in mean square. The same identity with the constant function $1$ gives $\E Z^2=O(1)$.
+
+It remains to show that $1/Z$ is tight. Regard the signs as real coordinates and keep the denominator of $\Lambda$ fixed. Differentiating,
+\[
+ \E\|\nabla Z\|^2=\frac{s^2}{2}\,c_m'\,\E_{x,y}\big[(S^2-m)e^{hS^2/2}\big]=O(1),
+\]
+where $x,y$ are uniform; the factor $S^2$ is absorbed by raising $h$ by $\delta/m$, which keeps $m(h+\delta/m)<1$. Since $\E Z=1$ and $\E Z^2=O(1)$, there is $p_0>0$ with $\Pr(Z\ge\frac12,\ \|\nabla Z\|\le C)\ge p_0$ for a suitable $C$. \dfn{Gamma}Let $\Gamma$ be the maximum of the affine tangents of the convex function $\log Z$ at all sign vectors with these two properties. Then $\Gamma\le\log Z$, with equality at those vectors, and every slope of $\Gamma$ has norm at most $2C$. On the cube, $\Var\Gamma$ is at most a quarter of the sum over coordinates of the mean squared change under a sign reversal. Each mean square is twice that of the positive part of the drop, and at each vertex these drops are bounded by twice the absolute components of one maximizing slope. Hence $\Var\Gamma\le8C^2$. Since $\Gamma\ge-\log2$ with probability at least $p_0$, its mean is bounded below, and Chebyshev's inequality shows that $\log Z\ge\Gamma$ is bounded below in probability.
+\end{proof}
+
+\subsection{Above the transition}\label{sec:parisi}
+
+\begin{lemma}\label{lem:positive}
+If $c>1$ and $N=m$ or $m-1$, then $\liminf_m\E\av{R_N^2}>0$.
+\end{lemma}
+
+\begin{proof}
+\dfn{PN}Put $P_N(a)=N^{-1}\E\log\mu_N\exp\big(a N^{-1/2}\sum_{i<j}\eps_{ij}x_ix_j\big)$. Replacing the signs one at a time by standard Gaussians changes $P_N$ by $O(N^{-1/2})$, uniformly for bounded $a$. Indeed the first two moments agree, the third derivative of the normalized logarithm in one coupling is at most $8|a|^3N^{-5/2}$, and the third absolute moments are bounded. For Gaussian couplings the covariance of the energy, divided by $N$, differs from $\xi(R_N)=a^2R_N^2/2$ by $-a^2/(2N)$. By Talagrand's theorem \cite[Theorem~1.1]{Tal}, $P_N(a)$ therefore converges to the Parisi infimum $P(a)$ with covariance function $\xi$ and no external field, with the term $\log2$ omitted because $\mu_N$ is normalized.
+
+By Panchenko's theorem \cite[Theorem~1, Eq.~(1.8)]{Pan}, applied with his $\beta_2=a/\sqrt2$, $P'(c)=\frac c2\big(1-\int v^2\,d\zeta(v)\big)$ for some minimizing probability measure $\zeta$ on $[0,1]$. The one-step recursion \cite[Eqs.~(1.9)--(1.13)]{Tal} for the point mass at $v$ gives
+\[
+ \E_W\log\cosh(c\sqrt vW)+\frac{c^2}{4}(1-v)^2=\frac{c^2}{4}+\frac{c^2(1-c^2)}{4}v^2+O_c(v^3).
+\]
+For $c>1$ a small $v>0$ therefore gives a smaller value than $v=0$, so $\zeta$ is not the point mass at zero and $P'(c)<c/2$.
+
+Let $a_N=s\sqrt N\to c$. The functions $P_N$ are convex and converge to the differentiable function $P$, so $P_N'(a_N)\to P'(c)$. For one coupling let $\phi(u)$ be the Gibbs mean of $x_ix_j$ when $\eps_{ij}$ is replaced by $u$. Then $\phi'=a_N(1-\phi^2)/\sqrt N$ and $|\phi''|\le2a_N^2/N$, so $\frac12(\phi(1)-\phi(-1))$ differs from $\frac12(\phi'(1)+\phi'(-1))$ by $O(1/N)$. Summing over the couplings,
+\[
+ P_N'(a_N)=\frac{a_N}{2}\big(1-\E\av{R_N^2}\big)+O(N^{-1/2}),
+\]
+because the squared pair means are two-replica averages. Therefore $\E\av{R_N^2}\to1-2P'(c)/c>0$ along every convergent subsequence.
+\end{proof}
+
+\section{The pulse on normalized amplitudes}\label{sec:pulse}
+
+\dfn{T}On functions of the leaf word let $L_i$ flip the bit $x_i$, let $T=m^{-1}\sum_iL_i$, and put $L_I=\prod_{i\in I}L_i$. Since $L_i\chi_A=-\chi_A$ exactly when $i\in A$, we have $T\chi_A=(1-2|A|/m)\chi_A$. The pulse on the leaves multiplies $\chi_A$ by $e^{ig|A|}$ for either size, so it equals $e^{iz}e^{-izT}$ with $z=mg/2$.
+
+\subsection{Affinities under one and two flips}\label{sec:aff}
+
+\begin{lemma}\label{lem:aff}
+Let $a_k=\E\,\ip{B}{L_IB}$ with $|I|=k\in\{1,2\}$. Then
+\begin{equation}\label{eq:aff}
+ c\le1:\ a_k\to q^k,\qquad c>1:\ \liminf_ma_1>q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:test}, let $\av{\cdot}_*$ be the Gibbs measure outside $I$ times the uniform measure on $I$, put $J^{\partial}=J-J_{\mathrm{out}}$, where $J_{\mathrm{out}}$ keeps the edges outside $I$, and \dfn{Delta}let $\Delta=\av{e^{J^\partial}}_*\ge1$. In the geometric mean $B(x)B(x^I)$ the edges between $I$ and its complement cancel, so
+\[
+ \ip{B}{L_IB}=\av{e^{J_{\mathrm{in}}}}_*/\Delta,
+\]
+where $J_{\mathrm{in}}$ keeps the edges inside $I$. The numerator is $1$ for $k=1$ and $\cosh s$ for $k=2$. With $n_I=k(m-k)+\binom k2$ removed edges, $\E\Delta=(\cosh s)^{n_I}\to e^{kc^2/2}$, and $\E\Delta^4\le(\cosh4s)^{n_I}=O(1)$ by Jensen's inequality. Two replicas give, as in \eqref{eq:double},
+\[
+ \frac{\E\Delta^2}{(\E\Delta)^2}=(\cosh h)^{-n_I}\,\E\Big\langle\exp\Big(hS\sum_{i\in I}u_i+h\sum_{i<j,\ i,j\in I}u_iu_j\Big)\Big\rangle_*,
+\]
+where $S$ is the sum of $u_i$ outside $I$.
+
+Let $c\le1$. By Lemma~\ref{lem:tail} and since the exponent is bounded, the right side tends to one (note $n_Ih^2\to0$ and $hS\to0$ in probability). Thus $\Delta$ concentrates at $e^{kc^2/2}$ in mean square, and $1/\Delta\le1$, so $a_k\to e^{-kc^2/2}$.
+
+Let $c>1$ and $k=1$. Averaging over the single $u_i$, $i\in I$, the right side is at least $(\cosh h)^{-n_I}\E\av{1+(hS)^2/2}$. Since $(m-1)h\to c^2$, Lemma~\ref{lem:positive} gives $\liminf\Var\Delta>0$. With $d=\E\Delta$,
+\[
+ \E\frac1\Delta-\frac1d=\frac1{d^2}\,\E\frac{(\Delta-d)^2}{\Delta},\qquad(\Var\Delta)^2\le\E\frac{(\Delta-d)^2}{\Delta}\;\E\big[\Delta(\Delta-d)^2\big].
+\]
+The bound on $\E\Delta^4$ keeps the last factor bounded, so $\liminf(a_1-1/d)>0$, and $1/d\to q$.
+\end{proof}
+
+\subsection{The Bell amplitudes}\label{sec:bell}
+\dfn{Bell}For $\alpha,\beta\in\{I,X,Y,Z\}$ let $P_\alpha$ be the Pauli operator $\alpha$ on the input qubit, $O_\alpha=UP_\alpha U^\dagger$, $\varsigma_I=1$ and $\varsigma_\alpha=-1$ otherwise, and let $\sigma(\beta,\alpha)=\pm1$ be the sign with $P_\beta P_\alpha=\sigma(\beta,\alpha)P_\alpha P_\beta$.
+
+\begin{lemma}\label{lem:bell}
+The entries of the Choi matrix in the Bell basis $(I\otimes P_\alpha)\Phi^+$ are $\mathcal C_H(g,t)_{\alpha\alpha'}=\ip{V_{\alpha'}}{V_\alpha}$, where
+\begin{equation}\label{eq:bell}
+ V_\alpha=\frac{\varsigma_\alpha}{4}\sum_\beta\sigma(\beta,\alpha)\,W_\beta\,O_\alpha,\qquad W_\beta=\varsigma_\beta K_g(O_\beta\Psi)O_\beta .
+\end{equation}
+In particular $F_H(g,t)=\|V_I\|^2$.
+\end{lemma}
+
+\begin{proof}
+Expand the SWAP of the message and the input qubit as $\frac12\sum_\beta P_\beta\otimes P_\beta$. In each term $P_\beta$ acts on the half of the reference pair that sits in the message register, and the two copies are in the state $K_g(O_\beta\Psi)$. Contracting the reference and the output qubit with $(I\otimes P_\alpha)\Phi^+$ and summing over the two indices of the reference bit shows that the term contributes the matrix $\frac14K_g(O_\beta\Psi)\,U(P_\alpha P_\beta Y)_1^T$. Now $(P_\alpha P_\beta Y)^T=\varsigma_\alpha\varsigma_\beta\sigma(\beta,\alpha)P_\alpha P_\beta Y^T$, and the common unitary $UY_1^T$ on the right does not change norms or inner products of the four vectors. Removing it gives \eqref{eq:bell}.
+\end{proof}
+
+\subsection{Proof of part (1)}\label{sec:part1}
+
+Let $c\le1$. First, for every deterministic unit vector $v$ of leaf functions with values in a Hilbert space,
+\begin{equation}\label{eq:int}
+ \E\|TBv-qBTv\|^2=o(1),
+\end{equation}
+uniformly in $v$; here $B$ acts by multiplication. Indeed $\E B(x)^2=1$, and by the translation symmetry $\E B(x)B(x')=a_k$ when $x$ and $x'$ differ in $k\le2$ places. Expanding the square, the coefficient of $\ip{L_iv}{L_jv}/m^2$ is $a_2-2qa_1+q^2$ for $i\ne j$, which tends to zero by Lemma~\ref{lem:aff}, and $1-2qa_1+q^2$ for $i=j$, which contributes $O(1/m)$ in total. Differentiating $e^{-i(z-u)T}Be^{-iquT}v$ in $u$, integrating over $[0,z]$ and applying \eqref{eq:int} to the deterministic vector $e^{-iquT}v$ gives, for bounded $z$,
+\begin{equation}\label{eq:exp}
+ \E\big\|e^{-izT}Bv-Be^{-iqzT}v\big\|^2=o(1).
+\end{equation}
+
+The operators $O_\beta$ are unitaries on the core that depend on $x$, and they are unchanged by $J$ at every time $t$. Let $\Psi_0=e^{-H_0/2}/\sqrt{\tau(e^{-H_0})}$ be the clean state. Since $J$ is a scalar on the core, $\Psi=B\Psi_0/\sqrt{\av p}$, and $\av p\to1$ in probability by Lemma~\ref{lem:test}, or by Lemma~\ref{lem:strong} when $c<1$. We may remove the pulse on the core from both sides of \eqref{eq:compare}, at a cost in norm of at most $(n-m)|g|$ per unit input, and ignore common phases. Applying \eqref{eq:exp} to $v=O_\beta\Psi_0$ shows that each $V_\alpha$ of the disordered system equals $BV^{(0)}_\alpha/\sqrt{\av p}$ up to a vector whose norm tends to zero in probability, where $V^{(0)}_\alpha$ belongs to the clean system at pulse $qg$.
+
+It follows that $\mathcal C_H(g,t)_{\alpha\alpha'}=\av f/\av p+o_{\Pr}(1)$ with the deterministic function $f(x)=\tau_0\big(V^{(0)}_{\alpha'}(x)^\dagger V^{(0)}_\alpha(x)\big)$, while the clean entry is $\mu f$. By the Cauchy--Schwarz inequality $\mu|f|\le1$. The supremum over $x$ of the core norm of $\Psi_0(x)$ is $\|p\|_\infty^{1/2}$; it is unchanged by the unitaries $O_\beta$ and grows by at most $e^{|z|}$ under the pulse series, since $T$ is an average of translations. Hence $\|f\|_\infty\le e^{2|z|}\|p\|_\infty$, and Lemma~\ref{lem:test} or \ref{lem:strong}, applied to the real and imaginary parts, gives $\av f/\av p-\mu f\to0$ in probability. Summing the entries bounds the trace norm. Finally a change $\Delta g$ of the pulse changes a normalized input by at most $n|\Delta g|$, so convergence on a finite mesh of values of $mg$ gives the supremum in \eqref{eq:compare}. \qed
+
+\section{Limits of deterministic calibration}\label{sec:failure}
+
+\subsection{The fidelity of the test models}\label{sec:parity}
+
+\begin{lemma}\label{lem:read}
+For the models \eqref{eq:test} with $b=(1+x_1x_2)/2$ and every fixed $\theta$,
+\begin{equation}\label{eq:read}
+ F_H(g,t)=\tfrac14+\ip{bB}{f(T)B}+o(1)\quad\text{in }L^2(\E),\qquad f(u)=\tfrac38\big(1-\cos\theta u\big).
+\end{equation}
+The same holds for $b=1$.
+\end{lemma}
+
+\begin{proof}
+\dfn{dj}The core is diagonal in the joint eigenbasis of $D_X$ and $D_Z$, with eigenvalues $d_X,d_Z$ and $d_Y=d_Xd_Z$. Since $\|H_0\|\le1/m$, the clean density satisfies $\|p-1\|_\infty=O(1/m)$ and $\Psi$ differs from $BI$ by $O(1/m)$ in norm, uniformly in the signs. So we may take $\Psi=BI$ in \eqref{eq:bell} while keeping the exact $O_\beta$. Removing the core pulse and the two flips $L_1,L_2$ from $T$ costs another $O_\theta(1/m)$; call the remaining operator $T'$, still with denominator $m$. Then $z=mg/2=3\theta/4$.
+
+For $\beta\ne I$ we have $O_\beta=P_\beta R_\beta$ with $R_\beta=\exp\big(it(H_0-P_\beta H_0P_\beta)\big)$. The operator $P_\beta$ on the input qubit commutes with $D_\beta$ and anticommutes with the other two $D_j$, so
+\[
+ R_\beta=\prod_{j\ne\beta}\prod_{k\in G_j}(\mathrm i\,d_jx_k)\quad\text{when }b=1,\qquad R_\beta=1\quad\text{when }b=0 .
+\]
+In $K_g(O_\beta B)O_\beta$ the core factors cancel because $O_\beta^2=I$ and the pulse now acts on the group leaves only, and conjugating a flip by the parity $R_\beta$ reverses its sign exactly on the two groups $j\ne\beta$. \dfn{Tbeta}With
+\[
+ T'_\beta=\frac1m\sum_{j=X,Y,Z}\big(2\cdot1_{\{j=\beta\}}-1\big)\sum_{i\in G_j}L_i
+\]
+the four terms $W_\beta$ are, after a common phase and up to the stated errors, $e^{-izT'}B$ for $\beta=I$ and $-\big[(1-b)e^{-izT'}+be^{-izT'_\beta}\big]B$ otherwise.
+
+In mean square we may now replace $T'$ by $T$ and $T'_\beta$ by $-T/3$. Indeed the weights $w_i$ of $T'_\beta+T/3$ have $\sum_iw_i=2/(3m)$ and $\sum_iw_i^2=O(1/m)$, and by the translation symmetry, for any real weights,
+\[
+ \E\Big\|\sum_iw_iL_iB\Big\|^2=(1-a_2)\sum_iw_i^2+a_2\Big(\sum_iw_i\Big)^2 .
+\]
+All the operators commute, so $|e^{-iza}-e^{-iza'}|\le|z|\,|a-a'|$ in their common eigenbasis gives the replacement; for $B=1$ the same identity holds with $a_2=1$. Hence $V_I$ equals $(1-b)\big(-\tfrac12e^{-izT}\big)B+\tfrac b4\big(e^{-izT}-3e^{izT/3}\big)B$ up to a vanishing error. The operator $T$ commutes with $b$ up to $2/m$ in norm, and $|e^{-iza}-3e^{iza/3}|^2=10-6\cos\theta a$. Taking the squared norm gives \eqref{eq:read}. For $b=1$ there are no selector leaves to remove, and the same count applies.
+\end{proof}
+
+\subsection{Proof of part (2)}\label{sec:variance}
+\emph{(a)} Here $b=1$. For $0<\theta\le\pi/2$ the function $f$ is convex on $[-1,1]$, and the spectral measure of $T$ in the unit vector $B$, averaged over the signs, is a probability measure with mean $a_1$. So $\E F_H\ge\frac14+f(a_1)+o(1)$. The clean amplitude $B=1$ is an eigenvector of $T$ with eigenvalue one, so $F_{H_0}(qg,t)=\frac14+f(q)+o(1)=\frac18\big(5-3\cos\theta q\big)+o(1)$. Since $f$ increases strictly on $[0,1]$, Lemma~\ref{lem:aff} gives the gap.
+
+\emph{(b)} \dfn{C12}Put $C_{ij}=\av{x_ix_j}$. By the translation symmetry $\E C_{12}=0$. The operator $T$ commutes with translations of $x$ and $B$ is translated with the signs, so $\ip{B}{f(T)B}$ is uncorrelated with $C_{12}$. With $b=(1+x_1x_2)/2$, Lemma~\ref{lem:read} therefore gives $2\,\E[F_HC_{12}]=\E\big[C_{12}\,\ip{x_1x_2B}{f(T)B}\big]+o(1)$. By permutation symmetry the pair $(1,2)$ may be replaced by the average over all pairs of distinct leaves; adding the diagonal costs $O(1/m)$. Writing $C_{ij}$ as an average over $y$ distributed as $\nu$ and $R(x,y)=R_m(x,y)$ for the multiplier $x\mapsto m^{-1}\sum_iy_ix_i$, we obtain
+\begin{align*}
+ 2\,\E[F_HC_{12}]&=\E\int\ip{R(\cdot,y)^2B}{f(T)B}\,\nu(dy)+o(1)\\
+ &=\E\int\ip{R(\cdot,y)B}{f(T)\,R(\cdot,y)B}\,\nu(dy)+o(1),
+\end{align*}
+since $T$ commutes with the multiplier up to $2/m$ in norm, and hence $f(T)$ up to $O(1/m)$.
+
+For $0<\theta<2\pi$ there is $\kappa_\theta>0$ with $f(u)\ge\kappa_\theta u^2$ on $[-1,1]$. Hence the right side is at least $\kappa_\theta\,\E\int\|R(\cdot,y)TB\|^2\nu(dy)+o(1)$, using the commutator once more. There is a constant $C=C(c)$ with $\max_x|J(x)|\le Cm$ outside an event of exponentially small probability, since $\E e^{\pm J(x)}=(\cosh s)^{\binom m2}\le e^{O(m)}$ and there are $2^m$ words. On this event, Jensen's inequality and the fact that each edge is reversed by exactly two single flips give
+\[
+ \frac{TB(x)}{B(x)}\ge\exp\Big(\frac1{2m}\sum_i\big(J(x^{(i)})-J(x)\big)\Big)=e^{-2J(x)/m}\ge e^{-2C},
+\]
+where $x^{(i)}$ is $x$ with the bit $i$ flipped. Therefore
+\[
+ 2\,\E[F_HC_{12}]\ge\kappa_\theta e^{-4C}\,\E\av{R_m^2}+o(1),
+\]
+and the right side has a positive lower limit by Lemma~\ref{lem:positive}. Since $\E C_{12}=0$ and $|C_{12}|\le1$, the Cauchy--Schwarz inequality gives $\Var F_H\ge(\E[F_HC_{12}])^2$. Finally, if $F_H\in[0,1]$ were within $o(1)$ in probability of deterministic numbers, its variance would tend to zero. \qed
+
+\subsection{Sharpness below the transition}\label{sec:pinned}
+
+\emph{Proof of part (3).} Let $0<c\le1$, \dfn{pinned}put $a=\gamma/\log2$, choose even $k\sim a\sqrt m$ with $m-k=3l$, and use \eqref{eq:test} with the groups among the last $3l$ leaves, $b=(1+x_k)/2$ and $\theta=\pi/2$. Add to $H_0$ the scalar penalty
+\[
+ m^2\Big(\sum_{i\le k/2}\frac{1-x_i}{2}+\sum_{k/2<i<k}\frac{1-x_ix_k}{2}\Big).
+\]
+The Hamiltonian is commuting of body order at most four. Only two words of the first $k$ leaves, the selector words, have no penalty: the all-positive one, and the one whose second half is negative. Hence $\log\|p\|_\infty=(k-1)\log2+o(1)\sim\gamma\sqrt m$. Since $\max|J|=O(m^{3/2})$ for every choice of signs, all other words carry vanishing mass. The group field again has norm $O(1/m)$, and the penalty cancels from $O_\beta$.
+
+\dfn{piplus}Let $\pi_+$ be the Gibbs mass of the positive selector word after these approximations and $B_+$ the normalized conditional amplitude on the other $3l$ leaves. Removing the selector flips from $T$ costs $O(k/m)$ and makes the two selector words orthogonal at the output. With $T'$ the sum of the group flips divided by $m$, the proof of Lemma~\ref{lem:read} gives
+\[
+ F_H=\tfrac14+\pi_+\,\ip{B_+}{f(T')B_+}+o_{\Pr}(1).
+\]
+Indeed the inactive word contributes only the constant $\frac14$, and on the active word the weights of $T'_\beta+T'/3$ now sum to zero. The law of $B_+$ is invariant under permutations of the group leaves, so the same identity for squared norms costs $O(1/m)$, using only $0\le\pi_+\le1$.
+
+Let $J_1$ be the part of $J$ joining the positive selector word to the group leaves and $J_2$ the part inside the group leaves. As above, $|J_1|,|J_2|\le Cm$ for all group words simultaneously with probability tending to one, and then
+\[
+ \frac{T'B_+}{B_+}\ge\frac{3l}{m}\exp\Big[-\frac{2J_2+J_1}{3l}\Big]
+\]
+is bounded below. Since $f(u)\ge\kappa_\theta u^2$, the number $\ip{B_+}{f(T')B_+}$ lies in $[\delta,1]$ for a fixed $\delta>0$ with probability tending to one.
+
+It remains to see that $\pi_+$ is not concentrated. The log-odds $\log(\pi_+/(1-\pi_+))$ are the sum of two terms. The first is $2s$ times a sum of $k^2/4$ independent fair signs, coming from the edges between the two halves of the selector word. The second is a difference of two log partition functions of the group leaves; it is independent of the first and symmetric, since it changes sign when the edges from the second half to the groups are reversed. The first summand has variance $s^2k^2\to c^2a^2$ and converges to a centred Gaussian, so it exceeds any fixed $M$, in either direction, with probability bounded below; the symmetric second summand has the same sign with probability at least $\frac12$. Hence both $\pi_+>\frac34$ and $\pi_+<\delta/4$ have probabilities bounded below. On the first event $F_H\ge\frac14+\frac34\delta+o(1)$ and on the second $F_H\le\frac14+\frac14\delta+o(1)$. Comparing two independent copies gives $\liminf\Var F_H>0$. \qed
+
+Figure~\ref{fig:pinned} shows the two models at $m=16$ and $k=4$. Over $500$ samples the standard deviation of $F_H$ is $0.035$ with the penalty and $0.0057$ without it, and with the penalty $F_H$ follows the mass $\pi_+$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_pinned.pdf}
+\caption{Part (3) at finite size: $m=16$, $k=4$, $c=0.8$, $\theta=\pi/2$, 500 sign samples. Left: distribution of the exact $F_H$ with the penalty and without it. Right: exact $F_H$ against the mass $\pi_+$ of the positive selector word in the penalized model.}
+\label{fig:pinned}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\begin{question}
+At $c=1$, what is the largest growth of $\log\|p\|_\infty$ for which \eqref{eq:compare} holds? Parts (1) and (3) leave the range between $o(m^{1/9})$ and $\sqrt m$. The exponent $1/9$ comes from Lemma~\ref{lem:tail}: the overlap bound there uses only the second moment and concentration of the partition function, which lose a power of $m$ at the critical point, and Lemma~\ref{lem:test} can remove only as many sites as that bound allows.
+\end{question}
+
+\begin{question}
+For $c>1$ the model of part (2)(a) has a strict mean excess over the rescaled prediction. What is the limiting law of its fidelity, expressed through the Parisi measure? The proof of part (2) uses convexity of $f$ and the single number $\E\av{R_m^2}$. The fidelity \eqref{eq:read} depends on the whole spectral measure of $T$ in $B$, that is, on the overlaps of $B$ with its translates by many spins at once, which Lemma~\ref{lem:aff} does not control.
+\end{question}
+
+\begin{question}
+Can a Hamiltonian of fixed body order with bounded total pulse action transfer the message perfectly at one sign of the pulse and fail at the other? In the models above the fidelity \eqref{eq:read} is even in $\theta$, so the two signs cannot be told apart. A sign effect needs core operators $O_\beta$ whose leaf dependence is not a product of single flips, and then the pulse series no longer reduces to functions of one operator $T$.
+\end{question}
+
+\section*{Data and code availability}
+No external data were used. The programs that produce the figures, the data they use, the source files and the compiled paper are at
+\url{https://github.com/yspennstate/size-pulse-teleportation-spin-glass}. The research methodology is documented at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+The author acknowledges the Math Brain~\cite{MathBrain,MathBrainPaper} and Brain Framework~\cite{BrainFramework}
+research infrastructure used during this study.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving problems. The author directed the work. A Codex agent (GPT-6.3-astra, OpenAI) found the statement and the proof of Theorem~\ref{th:main} and wrote the initial text. A Claude agent (Claude Sonnet 5.6, Anthropic) checked the proofs step by step, compared cited statements with their sources, wrote the programs, produced the figures and rewrote the text. A further Claude agent (Claude Sonnet 5.6, Anthropic) prepared the end matter and checked the layout of the compiled paper.
+
+No proof assistant was used, and no independent check by a person is claimed. The author takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{ALR} M.~Aizenman, J.~L. Lebowitz and D.~Ruelle, \emph{Some rigorous results on the Sherrington--Kirkpatrick spin glass model}, Comm. Math. Phys. \textbf{112} (1987), 3--20, \doi{10.1007/BF01217677}.
+\bibitem{Brown} A.~R. Brown, H.~Gharibyan, S.~Leichenauer, H.~W. Lin, S.~Nezami, G.~Salton, L.~Susskind, B.~Swingle and M.~Walter, \emph{Quantum gravity in the lab: teleportation by size and traversable wormholes}, PRX Quantum \textbf{4} (2023), 010320, \arxiv{1911.06314}.
+\bibitem{GJW} P.~Gao, D.~L. Jafferis and A.~C. Wall, \emph{Traversable wormholes via a double trace deformation}, J. High Energy Phys. \textbf{2017} (2017), 151, \arxiv{1608.05687}.
+\bibitem{Gao} P.~Gao, \emph{Commuting SYK: a pseudo-holographic model}, preprint, \arxiv{2306.14988}.
+\bibitem{GLP} P.~Gao, H.~Lin and C.~Peng, \emph{Phase transitions from holography to spin glass via a spontaneous symmetry breaking in $d$-commuting SYK model}, preprint, \arxiv{2612.20820}.
+\bibitem{GS} C.~Garban and J.~E. Steif, \emph{Noise sensitivity of Boolean functions and percolation}, \arxiv{1102.5761}.
+\bibitem{JM} S.~Joshi and S.~K. Mishra, \emph{Clifford and Haar scramblers yield equal mean fidelity but unequal fluctuations in black hole-inspired teleportation}, preprint, \arxiv{2606.19180}.
+\bibitem{Nezami} S.~Nezami, H.~W. Lin, A.~R. Brown, H.~Gharibyan, S.~Leichenauer, G.~Salton, L.~Susskind, B.~Swingle and M.~Walter, \emph{Quantum gravity in the lab. II. Teleportation by size and traversable wormholes}, PRX Quantum \textbf{4} (2023), 010321, \arxiv{2102.01064}.
+\bibitem{Pan} D.~Panchenko, \emph{On differentiability of the Parisi formula}, \arxiv{0709.1514}.
+\bibitem{Schuster} T.~Schuster, B.~Kobrin, P.~Gao, I.~Cong, E.~T. Khabiboulline, N.~M. Linke, M.~D. Lukin, C.~Monroe, B.~Yoshida and N.~Y. Yao, \emph{Many-body quantum teleportation via operator spreading in the traversable wormhole protocol}, Phys. Rev. X \textbf{12} (2022), 031013, \arxiv{2102.00010}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, public software repository, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+
+\bibitem{Tal} M.~Talagrand, \emph{The Parisi formula}, Ann. of Math. \textbf{163} (2006), 221--263, \doi{10.4007/annals.2006.163.221}.
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\small
+\newcommand{\row}[4]{#1 & #2 & \S\ref{#3} & \ref{def:#4}, p.~\pageref{def:#4}\\}
+\begin{longtable}{@{}p{0.17\linewidth}p{0.52\linewidth}p{0.08\linewidth}p{0.14\linewidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\row{$n$, $\tau$, $\Phi_n$}{qubits per copy, normalized trace, $n$ Bell pairs}{sec:setup}{space}
+\row{$\Psi$, $U$, $t$}{thermal amplitude, evolution, time}{sec:setup}{Psi}
+\row{$K_g$, $g$, $Q$, $w(Q)$}{size pulse, its strength, a Pauli string, its size}{sec:setup}{pulse}
+\row{$\mathcal C_H$, $F_H$, $\Phi^+$}{Choi state, Bell probability, target Bell state}{sec:setup}{channel}
+\row{$m$, $x$, $\mu$, $\tau_0$}{number of leaves, leaf word, uniform measure, core trace}{sec:setup}{model}
+\row{$H$, $H_0$, $J$, $\eps_{ij}$, $s$, $c_m$, $c$}{Hamiltonian, clean part, Ising energy, signs, coupling and its scaled values}{sec:setup}{ham}
+\row{$p$, $q$, $r_m$}{clean leaf density, factor $e^{-c^2/2}$, scale in the density condition}{sec:setup}{p}
+\row{$K$, $\lambda$}{extra core term and trial pulse factor in the computations}{sec:finite}{K}
+\row{$B$, $\nu$, $\av\cdot$, $\E$}{spin glass amplitude, Gibbs measure, its expectation, sign average}{sec:sg}{B}
+\row{$R_N$, $R(x,y)$}{overlap of two configurations}{sec:sg}{R}
+\row{$h$, $u_i$, $S$, $Z_N$}{replica edge coefficient, $x_iy_i$, their sum, normalized partition function}{sec:tail}{h}
+\row{$\chi_A$, $\widehat f(A)$, $k_*$}{parity of the set $A$, Walsh coefficient, truncation level}{sec:tests}{chi}
+\row{$\Lambda$, $Z$}{normalized random density and its mean}{sec:stronger}{Lambda}
+\row{$\Gamma$}{convex lower bound for $\log Z$}{sec:stronger}{Gamma}
+\row{$P_N$, $P$, $\zeta$, $\xi$}{pressure, its limit, Parisi measure, covariance function}{sec:parisi}{PN}
+\row{$L_i$, $L_I$, $T$, $z$}{bit flips, their product, average flip, half the leaf action $mg/2$}{sec:pulse}{T}
+\row{$a_k$, $\Delta$, $J^\partial$}{mean affinity at distance $k$, reweighting mean, removed energy}{sec:aff}{Delta}
+\row{$P_\alpha$, $O_\alpha$, $\varsigma_\alpha$, $\sigma$, $W_\alpha$, $V_\alpha$}{input Pauli, evolved Pauli, signs, pulse terms, Bell amplitudes}{sec:bell}{Bell}
+$D_j$, $G_j$, $l$, $b$, $\theta$ & core generators, leaf groups and their size, selector, pulse angle & \S\ref{sec:setup} & \hyperref[def:testmodel]{Theorem~\ref*{th:main}}, p.~\pageref{def:testmodel}\\
+\row{$d_X$, $d_Z$, $d_Y$, $d_j$}{eigenvalues of the core generators}{sec:parity}{dj}
+\row{$T'$, $T'_\beta$, $R_\beta$, $f$}{flip operators without selectors, core conjugation, excess probability function}{sec:parity}{Tbeta}
+\row{$C_{ij}$}{Gibbs pair correlation}{sec:variance}{C12}
+\row{$\gamma$, $a$, $k$}{density exponent, $\gamma/\log2$, number of selector leaves}{sec:pinned}{pinned}
+\row{$\pi_+$, $B_+$, $J_1$, $J_2$}{mass and amplitude of the positive selector word, energies}{sec:pinned}{piplus}
+\end{longtable}}
+
+\end{document}
