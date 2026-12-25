@@ -1,0 +1,1166 @@
+{
+  "labels": {
+    "def:B": [
+      "4",
+      "7",
+      "section*.13"
+    ],
+    "def:Bell": [
+      "5.2",
+      "12",
+      "section*.33"
+    ],
+    "def:C12": [
+      "6.2",
+      "13",
+      "section*.38"
+    ],
+    "def:Cnu": [
+      "7.1",
+      "16",
+      "section*.44"
+    ],
+    "def:Czero": [
+      "7.2",
+      "16",
+      "section*.45"
+    ],
+    "def:Delta": [
+      "5.1",
+      "11",
+      "section*.30"
+    ],
+    "def:FN": [
+      "7.3",
+      "18",
+      "section*.48"
+    ],
+    "def:Gamma": [
+      "4.3",
+      "10",
+      "section*.26"
+    ],
+    "def:Iset": [
+      "4.2",
+      "9",
+      "section*.21"
+    ],
+    "def:Jin": [
+      "5.1",
+      "11",
+      "section*.31"
+    ],
+    "def:K": [
+      "3.1",
+      "5",
+      "section*.12"
+    ],
+    "def:Kconst": [
+      "4.1",
+      "8",
+      "section*.15"
+    ],
+    "def:Lambda": [
+      "4.3",
+      "10",
+      "section*.24"
+    ],
+    "def:Lbound": [
+      "2.1",
+      "4",
+      "section*.10"
+    ],
+    "def:PN": [
+      "4.4",
+      "10",
+      "section*.27"
+    ],
+    "def:Psi": [
+      "2",
+      "4",
+      "section*.3"
+    ],
+    "def:R": [
+      "4",
+      "8",
+      "section*.14"
+    ],
+    "def:Rbar": [
+      "7.5",
+      "21",
+      "section*.50"
+    ],
+    "def:T": [
+      "5",
+      "11",
+      "section*.29"
+    ],
+    "def:Tbeta": [
+      "6.1",
+      "13",
+      "section*.37"
+    ],
+    "def:Yop": [
+      "2",
+      "4",
+      "section*.5"
+    ],
+    "def:aN": [
+      "4.4",
+      "11",
+      "section*.28"
+    ],
+    "def:cascade": [
+      "7.4",
+      "19",
+      "section*.49"
+    ],
+    "def:cavity": [
+      "7.2",
+      "17",
+      "section*.47"
+    ],
+    "def:channel": [
+      "2",
+      "4",
+      "section*.6"
+    ],
+    "def:chi": [
+      "4.2",
+      "9",
+      "section*.20"
+    ],
+    "def:cleanstate": [
+      "5.3",
+      "12",
+      "section*.35"
+    ],
+    "def:conv": [
+      "2",
+      "3",
+      "section*.1"
+    ],
+    "def:dj": [
+      "6.1",
+      "13",
+      "section*.36"
+    ],
+    "def:dmean": [
+      "5.1",
+      "11",
+      "section*.32"
+    ],
+    "def:ftest": [
+      "4.2",
+      "9",
+      "section*.19"
+    ],
+    "def:gauss": [
+      "4.2",
+      "9",
+      "section*.22"
+    ],
+    "def:h": [
+      "4.1",
+      "8",
+      "section*.17"
+    ],
+    "def:ham": [
+      "2",
+      "4",
+      "section*.8"
+    ],
+    "def:kappa": [
+      "6.2",
+      "14",
+      "section*.39"
+    ],
+    "def:lamdev": [
+      "4.1",
+      "8",
+      "section*.18"
+    ],
+    "def:model": [
+      "2",
+      "4",
+      "section*.7"
+    ],
+    "def:muN": [
+      "4.1",
+      "8",
+      "section*.16"
+    ],
+    "def:near": [
+      "7.4",
+      "17",
+      "section*.46"
+    ],
+    "def:nearproof": [
+      "7.5",
+      "21",
+      "section*.51"
+    ],
+    "def:p": [
+      "2",
+      "4",
+      "section*.9"
+    ],
+    "def:parisi": [
+      "7.1",
+      "16",
+      "section*.43"
+    ],
+    "def:pinned": [
+      "6.3",
+      "14",
+      "section*.40"
+    ],
+    "def:piplus": [
+      "6.3",
+      "14",
+      "section*.41"
+    ],
+    "def:pulse": [
+      "2",
+      "4",
+      "section*.4"
+    ],
+    "def:rho": [
+      "4.3",
+      "10",
+      "section*.25"
+    ],
+    "def:space": [
+      "2",
+      "4",
+      "section*.2"
+    ],
+    "def:testmodel": [
+      "2.1",
+      "4",
+      "section*.11"
+    ],
+    "def:vm": [
+      "4.2",
+      "9",
+      "section*.23"
+    ],
+    "def:vunit": [
+      "5.3",
+      "12",
+      "section*.34"
+    ],
+    "def:xi": [
+      "7.1",
+      "15",
+      "section*.42"
+    ],
+    "sec:aff": [
+      "5.1",
+      "11",
+      "subsection.5.1"
+    ],
+    "sec:bell": [
+      "5.2",
+      "12",
+      "subsection.5.2"
+    ],
+    "sec:finite": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:gcascade": [
+      "7.4",
+      "19",
+      "subsection.7.4"
+    ],
+    "sec:gcavity": [
+      "7.2",
+      "17",
+      "subsection.7.2"
+    ],
+    "sec:goverlap": [
+      "7.3",
+      "18",
+      "subsection.7.3"
+    ],
+    "sec:gproofs": [
+      "7.5",
+      "20",
+      "subsection.7.5"
+    ],
+    "sec:gstate": [
+      "7.1",
+      "15",
+      "subsection.7.1"
+    ],
+    "sec:parisi": [
+      "4.4",
+      "10",
+      "subsection.4.4"
+    ],
+    "sec:parity": [
+      "6.1",
+      "13",
+      "subsection.6.1"
+    ],
+    "sec:part1": [
+      "5.3",
+      "12",
+      "subsection.5.3"
+    ],
+    "sec:pinned": [
+      "6.3",
+      "14",
+      "subsection.6.3"
+    ],
+    "sec:pulse": [
+      "5",
+      "11",
+      "section.5"
+    ],
+    "sec:setup": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:sg": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:stronger": [
+      "4.3",
+      "10",
+      "subsection.4.3"
+    ],
+    "sec:tail": [
+      "4.1",
+      "8",
+      "subsection.4.1"
+    ],
+    "sec:tests": [
+      "4.2",
+      "9",
+      "subsection.4.2"
+    ],
+    "sec:variance": [
+      "6.2",
+      "13",
+      "subsection.6.2"
+    ]
+  },
+  "pdf": "c7085a7e824f18b72990fd5bbd22a6689d7db4962687fa28838382873f1732fd",
+  "review": {
+    "items": {
+      "70:B^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:C_{12}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:D_X": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:D_Z": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:F_{H_0}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:L^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:L_1": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:L_j": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:N^{-1/2}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:N^{-1}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:O_\\beta": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:P'": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:P_N'": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:P_\\beta": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:R_N^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:R_N^p": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:R_m": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:R_m^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:R_{jj'}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:R_{m-k}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:S^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:U^T": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:U^\\dagger": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:V^{(0)}_{\\alpha'}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:V_I": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:X": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:Z^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\Delta^4": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\E_W": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\Pi_{s-1}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\Theta": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\alpha": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:\\alpha'": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:\\beta_1": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\beta_2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\beta_p^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\chi_{A\\setminusI}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\delta_{ij}": {
+        "reason": "standard operator, constant or accent",
+        "row": 0
+      },
+      "70:\\eta": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:\\eta_1": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathbbN^r": {
+        "reason": "standard operator, constant or accent",
+        "row": 0
+      },
+      "70:\\mathcalC_{H_0}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathcalP_{\\xi_0}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathfrakh": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathfrakh_1": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathfrakh_{\\mathsfq_r}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathrmi": {
+        "reason": "standard operator, constant or accent",
+        "row": 0
+      },
+      "70:\\mathsfD_m^M": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathsfR_{12}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathsfm_{s-1}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathsfq_0": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathsfq_r": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\mathsft^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\operatorname{Tr}": {
+        "reason": "standard operator, constant or accent",
+        "row": 0
+      },
+      "70:\\operatorname{arctanh}": {
+        "reason": "standard operator, constant or accent",
+        "row": 0
+      },
+      "70:\\operatorname{sech}": {
+        "reason": "standard operator, constant or accent",
+        "row": 0
+      },
+      "70:\\phi'": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\tilde": {
+        "reason": "standard operator, constant or accent",
+        "row": 0
+      },
+      "70:\\varphi": {
+        "reason": "local constant or test function, named in the sentence which uses it",
+        "row": 0
+      },
+      "70:\\varsigma_\\beta": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\widehatf_0": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\xi'": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\xi''": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:\\xi_\\delta'": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:a^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:a_1": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:a_2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:a_\\star^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:a_\\star^k": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:c^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:c_m'": {
+        "reason": "local constant or test function, named in the sentence which uses it",
+        "row": 0
+      },
+      "70:c_m^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:e": {
+        "reason": "standard operator, constant or accent",
+        "row": 0
+      },
+      "70:e^J": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^\\sqrthWS": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{(J''(\\cdot,\\omega)+J''(\\cdot,-\\omega))/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{(\\gamma+o(1))\\sqrtm}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{(hS+\\sqrthW)u_i}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-1/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-2C_0}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-2C}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-2J(x)/m}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-4C}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-H/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-H_0(x)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-H_0/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-H_0}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-H}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-\\Omega(mr^8)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-\\lambda^2/(Cm)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-\\varrho/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-\\xi'(1)/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-\\xi_\\delta'(1)/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-c^2/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-c^2m/8}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-i(z-u)T}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-ia_\\starzT}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-igZ_LZ_R/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-iquT}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-iqzT}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-itH}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-izT'_\\beta}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-izT'}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-izT}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-iza'}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-iza}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-k\\varrho/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-kc^2/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-mh/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{2C_0}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{2C_1mr^4}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{2k\\sqrth|W|}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{2k^2h}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{2|z|}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{Ck}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{J'(x')}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{J/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{J^\\partial}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{O(m)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{\\pmJ(x)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{\\sum_I\\omega_iZ_i+J''(\\cdot,\\omega)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{\\varrho/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{\\xi'(1)/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{\\xi'(1)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{\\xi_\\delta'(1)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{a^2s^2/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{hS^2/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{hu_iu_j}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{igw(Q)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{ig|A|}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{itH}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{izT/3}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{iza/3}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{iz}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{kc^2/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{mhW^2/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{o(1)|W|}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{o(\\sqrtm)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{|a|}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{|z|}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:j'": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:k^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:m^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:m^{-1}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:m^{1/9}": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:m_j": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:p_0": {
+        "reason": "local constant or test function, named in the sentence which uses it",
+        "row": 0
+      },
+      "70:q^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:r^4": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:s^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:t_m": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:target-row-10@def:ham": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 10
+      },
+      "70:target-row-11@def:p": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 11
+      },
+      "70:target-row-12@def:K": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 12
+      },
+      "70:target-row-14@def:R": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 14
+      },
+      "70:target-row-15@def:h": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 15
+      },
+      "70:target-row-18@def:lamdev": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 18
+      },
+      "70:target-row-19@def:ftest": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 19
+      },
+      "70:target-row-20@def:Iset": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 20
+      },
+      "70:target-row-21@def:gauss": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 21
+      },
+      "70:target-row-27@def:PN": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 27
+      },
+      "70:target-row-30@def:Delta": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 30
+      },
+      "70:target-row-31@def:Jin": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 31
+      },
+      "70:target-row-33@def:Bell": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 33
+      },
+      "70:target-row-35@def:testmodel": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 35
+      },
+      "70:target-row-36@def:dj": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 36
+      },
+      "70:target-row-37@def:Tbeta": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 37
+      },
+      "70:target-row-3@def:Psi": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 3
+      },
+      "70:target-row-41@def:piplus": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 41
+      },
+      "70:target-row-43@def:parisi": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 43
+      },
+      "70:target-row-44@def:parisi": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 44
+      },
+      "70:target-row-4@def:Yop": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 4
+      },
+      "70:target-row-50@def:FN": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 50
+      },
+      "70:target-row-51@def:cascade": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 51
+      },
+      "70:target-row-52@def:cascade": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 52
+      },
+      "70:target-row-53@def:cascade": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 53
+      },
+      "70:target-row-5@def:Lbound": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 5
+      },
+      "70:target-row-7@def:pulse": {
+        "reason": "the row's symbols are introduced in the passage at the linked label",
+        "row": 7
+      },
+      "70:u": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:u^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:u_j": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:v^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:v^4": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:v^p": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:w_i": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:w_i^2": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:x^I": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:x^{(i)}": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:x_1": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:x_2": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:x_i": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:x_j": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:x_k": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:y'": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:y_i": {
+        "reason": "variable, index or coordinate of an object which has its own row, introduced where it is used",
+        "row": 0
+      },
+      "70:z^0": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:z^0_i": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:z^r": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      },
+      "70:z^s": {
+        "reason": "power, exponential, subscripted or primed form of symbols which have their own rows",
+        "row": 0
+      }
+    },
+    "source": "6d95e5bc80966e61183a7ec6376c36d0aa7d03128a9fbd0845f88b0ad5cd4c1e"
+  },
+  "source": "6d95e5bc80966e61183a7ec6376c36d0aa7d03128a9fbd0845f88b0ad5cd4c1e",
+  "version": "1.0"
+}
