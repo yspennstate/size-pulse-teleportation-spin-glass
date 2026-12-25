@@ -8,4 +8,4 @@ Size-pulse teleportation recovers a message with a pulse that multiplies each Pa
 
 Paper: [size-pulse-teleportation-spin-glass.pdf](size-pulse-teleportation-spin-glass.pdf)
 
-DOI: [10.5281/zenodo.25610043](https://doi.org/10.5281/zenodo.25610043)
+DOI: [10.5281/zenodo.25633888](https://doi.org/10.5281/zenodo.25633888)
